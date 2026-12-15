@@ -39,7 +39,7 @@ runs:
       id: cyclonedds_cache
       uses: actions/cache@v4
       with:
-        key: cyclonedds_build-5-${{ runner.os }}-Release-${{ steps.clone_cyclone.outputs.master_ref }}
+        key: cyclonedds_build-5-${{ runner.os }}-${{ runner.arch }}-Release-${{ steps.clone_cyclone.outputs.master_ref }}
         path: cyclone-${{ runner.os }}-Release
     - name: Setup for MacOS builds
       id: setup_macos
