@@ -137,6 +137,10 @@ jobs:
     needs: RuntimeTests
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      # Required for the Codecov upload via OIDC
+      id-token: write
     steps:
       - uses: actions/checkout@v4
       - shell: bash
@@ -155,8 +159,9 @@ jobs:
           pip install --user coverage
           python -m coverage combine ./coverage/*/.coverage
           python -m coverage xml --ignore-errors --skip-empty --omit="**/__library__.py"
-      - name: Publish Cobertura Coverage Report
-        uses: actions/upload-artifact@v4
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f # v7.0.0
         with:
-          name: coverage-report
-          path: coverage.xml
+          use_oidc: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+          files: coverage.xml
+          fail_ci_if_error: true
