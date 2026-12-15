@@ -53,7 +53,8 @@ runs:
       shell: pwsh
       run: |
         $python_bin = python -m site --user-base
-        # No explicit generator: CMake picks the newest Visual Studio installed on the runner
+        # Visual Studio is most likely used on Windows agents
+        "GENERATOR=Visual Studio 18 2026" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
         if (${env:ARCH} -match "arm*") {
           "PLATFORM=ARM" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
         } elseif (${env:ARCH} -eq "x86") {
