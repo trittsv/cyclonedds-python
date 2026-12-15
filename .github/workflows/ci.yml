@@ -30,8 +30,8 @@ jobs:
             image: ubuntu-24.04
           - name: 'macOS 15'
             image: macos-15
-          - name: 'Windows Server'
-            image: windows-latest
+          - name: 'Windows Server 2025'
+            image: windows-2025-vs2026
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/build-cyclone
@@ -80,16 +80,16 @@ jobs:
             image: macos-15
             python-version: "3.14"
             run-fuzzing: false
-          - name: 'Windows Server with Python 3.10'
-            image: windows-latest
+          - name: 'Windows Server 2025 with Python 3.10'
+            image: windows-2025-vs2026
             python-version: "3.10"
             run-fuzzing: false
-          - name: 'Windows Server with Python 3.13'
-            image: windows-latest
+          - name: 'Windows Server 2025 with Python 3.13'
+            image: windows-2025-vs2026
             python-version: "3.13"
             run-fuzzing: false
-          - name: 'Windows Server with Python 3.14'
-            image: windows-latest
+          - name: 'Windows Server 2025 with Python 3.14'
+            image: windows-2025-vs2026
             python-version: "3.14"
             run-fuzzing: false
           - name: 'Fuzzer on Ubuntu 24.04 with Python 3.10'
