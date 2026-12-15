@@ -33,7 +33,7 @@ runs:
       id: clone_cyclone
       shell: bash
       run: |
-        git clone https://github.com/eclipse-cyclonedds/cyclonedds.git cyclonedds_c --branch master
+        git clone https://github.com/eclipse-cyclonedds/cyclonedds.git cyclonedds_c --branch master --depth 1
         echo "master_ref=$(git -C cyclonedds_c rev-parse refs/heads/master)" >> "$GITHUB_OUTPUT"
     - name: Check for a build cache
       id: cyclonedds_cache
