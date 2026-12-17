@@ -69,6 +69,7 @@ runs:
         choco install openssl.light -y --no-progress
         $opensslBin = "C:\Program Files\OpenSSL-Win64\bin"
         $opensslBin | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+    - uses: ./.github/actions/macos-loopback
     - name: Run tests for CycloneDDS
       id: test_cyclonedds_py
       if: inputs.run-fuzzing != 'true'
